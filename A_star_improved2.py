@@ -1,9 +1,13 @@
 import heapq
 import math
 import matplotlib.pyplot as plt
+import matplotlib
+matplotlib.use('Agg')
 import numpy as np
 import pandas as pd
 import time
+import subprocess
+import os
 
 
 class Node:
@@ -316,7 +320,8 @@ def plot_grid(grid, search_start, search_goal, path1, path2, start, goal):
     ax.set_xticks([])
     ax.set_yticks([])
     ax.axis('off')
-    plt.show()
+    plt.savefig("path_plot_improved2.png", bbox_inches="tight")
+    print("Saved plot to path_plot_improved2.png")
 
 
 def optimize_path(path, grid, goal):
@@ -394,7 +399,7 @@ def is_line_clear(start, end, grid):
 
 def read_data_from_excel(file_path):
     df = pd.read_excel(file_path, header=None, engine='openpyxl')
-    grid = df.iloc[0:30, :].values.tolist()
+    grid = df.values.tolist()
     start = None
     goal = None
     for i, row in enumerate(grid):

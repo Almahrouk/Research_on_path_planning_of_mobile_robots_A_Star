@@ -1,9 +1,13 @@
 import heapq
 import matplotlib.pyplot as plt
+import matplotlib
+matplotlib.use('Agg')
 import numpy as np
 import pandas as pd
 import time
 import math
+import subprocess
+import os
 class Node:
     def __init__(self, position, parent=None):
         self.position = position
@@ -75,7 +79,7 @@ def a_star(start, goal, grid, connectivity):
 
         neighbors = get_neighbors(current_node, grid, connectivity)
         for neighbor in neighbors:
-            if neighbor in closed_list:
+            if neighbor in closed_list: # if visited, skip
                 continue
 
             move_cost = 1 if abs(neighbor.position[0] - current_node.position[0]) + abs(neighbor.position[1] - current_node.position[1]) == 1 else 1.414
@@ -142,7 +146,8 @@ def plot_grid(grid, search, path, start, goal):
     ax.set_xticks([])
     ax.set_yticks([])
     ax.axis('off')
-    plt.show()
+    plt.savefig("path_plot_4.png", bbox_inches="tight")
+    print("Saved plot to path_plot_4.png")
 
 
 def read_data_from_excel(file_path):
@@ -164,10 +169,10 @@ def read_data_from_excel(file_path):
     return grid, start, goal
 
 
-file_path = 'GridMap1.xlsx'
+file_path = 'GridMap2.xlsx'
 start_time = time.time()
 
-connectivity = 8  # Choose 4, 8, or 16 neighborhood
+connectivity = 4  # Choose 4, 8, or 16 neighborhood
 grid, start, goal = read_data_from_excel(file_path)
 path, search_path = a_star(start, goal, grid, connectivity)
 

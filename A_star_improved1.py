@@ -1,9 +1,13 @@
 import heapq
 import math
 import matplotlib.pyplot as plt
+import matplotlib
+matplotlib.use('Agg')
 import numpy as np
 import pandas as pd
 import time
+import subprocess
+import os
 
 
 class Node:
@@ -129,7 +133,7 @@ def get_neighbors(node, grid, goal, mode):
 
     for dx, dy in directions:
         x, y = node.position[0] + dx, node.position[1] + dy
-        if 0 <= x < len(grid) and 0 <= y < len(grid[0]):
+        if 0 <= x < len(grid) and 0 <= y < len(grid[0]): 
             if (x, y) == goal:
                 goal_in_neighbors = True
             if grid[x][y] == 0 or (x, y) == goal:
@@ -267,13 +271,14 @@ def plot_grid(grid, search, path, start, goal):
     ax.set_xticks([])
     ax.set_yticks([])
     ax.axis('off')
-    plt.show()
+    plt.savefig("path_plot_improved1.png", bbox_inches="tight")
+    print("Saved plot to path_plot_improved1.png")
 
 
 def read_data_from_excel(file_path):
     # Read grid data, start and end points from an Excel file
     df = pd.read_excel(file_path, header=None, engine='openpyxl')
-    grid = df.iloc[0:50, :].values.tolist()
+    grid = df.values.tolist()
     start = None
     goal = None
     for i, row in enumerate(grid):
